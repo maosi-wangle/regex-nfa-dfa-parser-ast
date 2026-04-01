@@ -1,0 +1,826 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1400</width>
+    <height>900</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>编译原理实验系统</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <item>
+     <widget class="QTabWidget" name="mainTabWidget">
+      <property name="currentIndex">
+       <number>0</number>
+      </property>
+      <widget class="QWidget" name="part1Tab">
+       <attribute name="title">
+        <string>reg2lex</string>
+       </attribute>
+       <layout class="QHBoxLayout" name="horizontalLayout_part1">
+        <item>
+         <widget class="QSplitter" name="splitter_part1">
+          <property name="orientation">
+           <enum>Qt::Horizontal</enum>
+          </property>
+          <widget class="QWidget" name="leftPanel_part1" native="true">
+           <layout class="QVBoxLayout" name="verticalLayout_part1_left">
+            <item>
+             <widget class="QLabel" name="label">
+              <property name="font">
+               <font>
+                <pointsize>10</pointsize>
+                <weight>75</weight>
+                <bold>true</bold>
+               </font>
+              </property>
+              <property name="text">
+               <string>输入词法规则</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="fileOperationLayout">
+              <item>
+               <widget class="QPushButton" name="openFileButton">
+                <property name="text">
+                 <string>打开文件</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QPushButton" name="saveFileButton">
+                <property name="text">
+                 <string>保存文件</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <spacer name="fileOperationSpacer">
+                <property name="orientation">
+                 <enum>Qt::Horizontal</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>0</width>
+                  <height>0</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <widget class="QTextEdit" name="regexInput">
+              <property name="font">
+               <font>
+                <family>Consolas</family>
+                <pointsize>10</pointsize>
+               </font>
+              </property>
+              <property name="placeholderText">
+               <string>例如:
+IF100 = (i|I)(f|F)
+ID200 = [a-zA-Z_][a-zA-Z0-9_]*
+NUM201 = [0-9]+
+OP300 = \+ | - | \* | /</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="horizontalLayout">
+              <item>
+               <widget class="QPushButton" name="buildNFAButton">
+                <property name="text">
+                 <string>构建自动机（NFA→DFA→最小化）</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QPushButton" name="viewLexButton">
+                <property name="text">
+                 <string>预览 Lex 文件</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QPushButton" name="clearButton">
+                <property name="text">
+                 <string>清空</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <spacer name="horizontalSpacer">
+                <property name="orientation">
+                 <enum>Qt::Horizontal</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>0</width>
+                  <height>0</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+              <item>
+               <widget class="QPushButton" name="loadTinyButton">
+                <property name="text">
+                 <string>加载示例：TINY 词法规则</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <widget class="QLabel" name="currentRuleLabel">
+              <property name="font">
+               <font>
+                <pointsize>10</pointsize>
+                <weight>75</weight>
+                <bold>true</bold>
+               </font>
+              </property>
+              <property name="text">
+               <string/>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+          <widget class="QWidget" name="rightPanel_part1" native="true">
+           <layout class="QVBoxLayout" name="verticalLayout_part1_right">
+            <item>
+             <widget class="QTabWidget" name="tabWidget">
+              <property name="currentIndex">
+               <number>0</number>
+              </property>
+              <widget class="QWidget" name="nfaTab">
+               <attribute name="title">
+                <string>NFA状态转换表</string>
+               </attribute>
+               <layout class="QVBoxLayout" name="verticalLayout_2">
+                <item>
+                 <widget class="QTableWidget" name="nfaTable">
+                  <property name="alternatingRowColors">
+                   <bool>true</bool>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </widget>
+              <widget class="QWidget" name="dfaTab">
+               <attribute name="title">
+                <string>DFA状态转换表</string>
+               </attribute>
+               <layout class="QVBoxLayout" name="verticalLayout_3">
+                <item>
+                 <widget class="QTableWidget" name="dfaTable">
+                  <property name="alternatingRowColors">
+                   <bool>true</bool>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </widget>
+              <widget class="QWidget" name="minDfaTab">
+               <attribute name="title">
+                <string>最小化DFA状态转换表</string>
+               </attribute>
+               <layout class="QVBoxLayout" name="verticalLayout_4">
+                <item>
+                 <widget class="QTableWidget" name="minDfaTable">
+                  <property name="alternatingRowColors">
+                   <bool>true</bool>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </widget>
+              <widget class="QWidget" name="lexerTab">
+               <attribute name="title">
+                <string>生成的词法分析器代码</string>
+               </attribute>
+               <layout class="QVBoxLayout" name="verticalLayout_5">
+                <item>
+                 <layout class="QHBoxLayout" name="horizontalLayout_2">
+                  <item>
+                   <widget class="QPushButton" name="saveLexerButton">
+                    <property name="text">
+                     <string>保存为 lexer.cpp</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <spacer name="horizontalSpacer_2">
+                    <property name="orientation">
+                     <enum>Qt::Horizontal</enum>
+                    </property>
+                    <property name="sizeHint" stdset="0">
+                     <size>
+                      <width>0</width>
+                      <height>0</height>
+                     </size>
+                    </property>
+                   </spacer>
+                  </item>
+                 </layout>
+                </item>
+                <item>
+                 <widget class="QTextEdit" name="lexerCodeDisplay">
+                  <property name="font">
+                   <font>
+                    <family>Consolas</family>
+                    <pointsize>9</pointsize>
+                   </font>
+                  </property>
+                  <property name="readOnly">
+                   <bool>true</bool>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </widget>
+              <widget class="QWidget" name="lexFileTab">
+               <attribute name="title">
+                <string>Lex 文件内容</string>
+               </attribute>
+               <layout class="QVBoxLayout" name="verticalLayout_6">
+                <item>
+                 <widget class="QLabel" name="lexFilePathLabel">
+                  <property name="text">
+                   <string>当前 Lex 文件：未加载</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QTextEdit" name="lexFileDisplay">
+                  <property name="font">
+                   <font>
+                    <family>Consolas</family>
+                    <pointsize>10</pointsize>
+                   </font>
+                  </property>
+                  <property name="readOnly">
+                   <bool>true</bool>
+                  </property>
+                  <property name="placeholderText">
+                   <string>点击“预览 Lex 文件”按钮加载 .lex 文件</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </widget>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="part2Tab">
+       <attribute name="title">
+        <string>phraser</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayout_part2_main">
+        <item>
+         <widget class="QTabWidget" name="part2SubTabs">
+          <property name="currentIndex">
+           <number>1</number>
+          </property>
+          <widget class="QWidget" name="grammarAnalysisTab">
+           <attribute name="title">
+            <string>BNF文法分析</string>
+           </attribute>
+           <layout class="QHBoxLayout" name="horizontalLayout_part2">
+            <item>
+             <widget class="QSplitter" name="splitter">
+              <property name="orientation">
+               <enum>Qt::Vertical</enum>
+              </property>
+              <widget class="QWidget" name="leftPanel" native="true">
+               <layout class="QVBoxLayout" name="verticalLayout_left">
+                <item>
+                 <widget class="QLabel" name="label_grammar">
+                  <property name="font">
+                   <font>
+                    <pointsize>10</pointsize>
+                    <weight>75</weight>
+                    <bold>true</bold>
+                   </font>
+                  </property>
+                  <property name="text">
+                   <string>输入BNF文法</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QLabel" name="label_grammar_hint">
+                  <property name="font">
+                   <font>
+                    <pointsize>9</pointsize>
+                   </font>
+                  </property>
+                  <property name="text">
+                   <string>格式：非终结符 -&gt; 产生式；# 表示空串，| 分隔候选式</string>
+                  </property>
+                  <property name="wordWrap">
+                   <bool>true</bool>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <layout class="QHBoxLayout" name="grammarFileOperationLayout">
+                  <item>
+                   <widget class="QPushButton" name="openGrammarButton">
+                    <property name="text">
+                     <string>打开文法文件</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QPushButton" name="saveGrammarButton">
+                    <property name="text">
+                     <string>保存文法文件</string>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </item>
+                <item>
+                 <widget class="QTextEdit" name="grammarInput">
+                  <property name="font">
+                   <font>
+                    <family>Consolas</family>
+                    <pointsize>10</pointsize>
+                   </font>
+                  </property>
+                  <property name="placeholderText">
+                   <string>例如:
+E -&gt; E + T | T
+T -&gt; T * F | F
+F -&gt; ( E ) | id
+
+或：
+S -&gt; A B
+A -&gt; a | #
+B -&gt; b</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <layout class="QHBoxLayout" name="grammarOperationLayout">
+                  <item>
+                   <widget class="QPushButton" name="calculateFirstFollowButton">
+                    <property name="text">
+                     <string>   判断First/Follow集合</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QPushButton" name="buildLR0Button">
+                    <property name="text">
+                     <string>构建LR(0)自动机</string>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </item>
+                <item>
+                 <layout class="QHBoxLayout" name="grammarOperationLayout2">
+                  <item>
+                   <widget class="QPushButton" name="analyzeSLR1Button">
+                    <property name="text">
+                     <string>判断SLR(1)文法</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QPushButton" name="buildLR1Button">
+                    <property name="text">
+                     <string>构建LR(1)自动机</string>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </item>
+                <item>
+                 <widget class="QPushButton" name="clearGrammarButton">
+                  <property name="text">
+                   <string>清空</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QLabel" name="grammarStatusLabel">
+                  <property name="font">
+                   <font>
+                    <pointsize>9</pointsize>
+                    <weight>75</weight>
+                    <bold>true</bold>
+                   </font>
+                  </property>
+                  <property name="text">
+                   <string/>
+                  </property>
+                  <property name="wordWrap">
+                   <bool>true</bool>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </widget>
+              <widget class="QWidget" name="rightPanel" native="true">
+               <layout class="QVBoxLayout" name="verticalLayout_right">
+                <item>
+                 <widget class="QTabWidget" name="grammarTabWidget">
+                  <property name="currentIndex">
+                   <number>0</number>
+                  </property>
+                  <widget class="QWidget" name="firstFollowTab">
+                   <attribute name="title">
+                    <string>First/Follow 集合</string>
+                   </attribute>
+                   <layout class="QVBoxLayout" name="verticalLayout_7">
+                    <item>
+                     <widget class="QTableWidget" name="firstFollowTable">
+                      <property name="alternatingRowColors">
+                       <bool>true</bool>
+                      </property>
+                      <property name="columnCount">
+                       <number>3</number>
+                      </property>
+                      <column>
+                       <property name="text">
+                        <string>非终结符</string>
+                       </property>
+                      </column>
+                      <column>
+                       <property name="text">
+                        <string>First集合</string>
+                       </property>
+                      </column>
+                      <column>
+                       <property name="text">
+                        <string>Follow集合</string>
+                       </property>
+                      </column>
+                     </widget>
+                    </item>
+                   </layout>
+                  </widget>
+                  <widget class="QWidget" name="lr0Tab">
+                   <attribute name="title">
+                    <string>LR(0)自动机</string>
+                   </attribute>
+                   <layout class="QVBoxLayout" name="verticalLayout_8">
+                    <item>
+                     <widget class="QLabel" name="lr0InfoLabel">
+                      <property name="font">
+                       <font>
+                        <pointsize>9</pointsize>
+                        <weight>75</weight>
+                        <bold>true</bold>
+                       </font>
+                      </property>
+                      <property name="text">
+                       <string>LR(0)自动机信息: 未构建</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QTableWidget" name="lr0Table">
+                      <property name="alternatingRowColors">
+                       <bool>true</bool>
+                      </property>
+                     </widget>
+                    </item>
+                   </layout>
+                  </widget>
+                  <widget class="QWidget" name="slr1Tab">
+                   <attribute name="title">
+                    <string>SLR(1)分析</string>
+                   </attribute>
+                   <layout class="QVBoxLayout" name="verticalLayout_9">
+                    <item>
+                     <widget class="QLabel" name="slr1ResultLabel">
+                      <property name="font">
+                       <font>
+                        <pointsize>14</pointsize>
+                        <weight>75</weight>
+                        <bold>true</bold>
+                       </font>
+                      </property>
+                      <property name="text">
+                       <string/>
+                      </property>
+                      <property name="alignment">
+                       <set>Qt::AlignCenter</set>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QTextEdit" name="slr1DetailText">
+                      <property name="font">
+                       <font>
+                        <family>Consolas</family>
+                        <pointsize>10</pointsize>
+                       </font>
+                      </property>
+                      <property name="readOnly">
+                       <bool>true</bool>
+                      </property>
+                     </widget>
+                    </item>
+                   </layout>
+                  </widget>
+                  <widget class="QWidget" name="lr1DFATab">
+                   <attribute name="title">
+                    <string>LR(1)自动机</string>
+                   </attribute>
+                   <layout class="QVBoxLayout" name="verticalLayout_10">
+                    <item>
+                     <widget class="QLabel" name="lr1InfoLabel">
+                      <property name="font">
+                       <font>
+                        <pointsize>9</pointsize>
+                        <weight>75</weight>
+                        <bold>true</bold>
+                       </font>
+                      </property>
+                      <property name="text">
+                       <string>LR(1)自动机信息: 未构建</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QTableWidget" name="lr1Table">
+                      <property name="alternatingRowColors">
+                       <bool>true</bool>
+                      </property>
+                     </widget>
+                    </item>
+                   </layout>
+                  </widget>
+                  <widget class="QWidget" name="lr1ParseTableTab">
+                   <attribute name="title">
+                    <string>LR(1)分析表</string>
+                   </attribute>
+                   <layout class="QVBoxLayout" name="verticalLayout_11">
+                    <item>
+                     <widget class="QLabel" name="lr1ParseTableLabel">
+                      <property name="font">
+                       <font>
+                        <pointsize>10</pointsize>
+                        <weight>75</weight>
+                        <bold>true</bold>
+                       </font>
+                      </property>
+                      <property name="text">
+                       <string>ACTION/GOTO 表</string>
+                      </property>
+                      <property name="alignment">
+                       <set>Qt::AlignCenter</set>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QTableWidget" name="lr1ParseTable">
+                      <property name="alternatingRowColors">
+                       <bool>true</bool>
+                      </property>
+                     </widget>
+                    </item>
+                   </layout>
+                  </widget>
+                 </widget>
+                </item>
+               </layout>
+              </widget>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+          <widget class="QWidget" name="syntaxAnalysisTab">
+           <attribute name="title">
+            <string>语法分析</string>
+           </attribute>
+           <layout class="QHBoxLayout" name="horizontalLayout_syntax">
+            <item>
+             <widget class="QSplitter" name="splitter_syntax">
+              <property name="orientation">
+               <enum>Qt::Vertical</enum>
+              </property>
+              <widget class="QWidget" name="leftPanel_syntax" native="true">
+               <layout class="QVBoxLayout" name="verticalLayout_left_syntax">
+                <item>
+                 <widget class="QLabel" name="label_source">
+                  <property name="font">
+                   <font>
+                    <pointsize>10</pointsize>
+                    <weight>75</weight>
+                    <bold>true</bold>
+                   </font>
+                  </property>
+                  <property name="text">
+                   <string>输入源程序的词法输出（.lex）</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QLabel" name="label_source_hint">
+                  <property name="font">
+                   <font>
+                    <pointsize>9</pointsize>
+                   </font>
+                  </property>
+                  <property name="text">
+                   <string/>
+                  </property>
+                  <property name="wordWrap">
+                   <bool>true</bool>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <layout class="QHBoxLayout" name="sourceFileOperationLayout">
+                  <item>
+                   <widget class="QPushButton" name="openSourceButton">
+                    <property name="text">
+                     <string>打开文件</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QPushButton" name="saveSourceButton">
+                    <property name="text">
+                     <string>保存文件</string>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </item>
+                <item>
+                 <widget class="QTextEdit" name="sourceInput">
+                  <property name="font">
+                   <font>
+                    <family>Consolas</family>
+                    <pointsize>10</pointsize>
+                   </font>
+                  </property>
+                  <property name="placeholderText">
+                   <string>例如:
+read 106
+id 200
+; 313
+if 100</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <layout class="QHBoxLayout" name="parseOperationLayout">
+                  <item>
+                   <widget class="QPushButton" name="parseSourceButton">
+                    <property name="text">
+                     <string>语法分析</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QPushButton" name="clearSourceButton">
+                    <property name="text">
+                     <string>清空</string>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </item>
+                <item>
+                 <widget class="QLabel" name="parseStatusLabel">
+                  <property name="font">
+                   <font>
+                    <pointsize>9</pointsize>
+                    <weight>75</weight>
+                    <bold>true</bold>
+                   </font>
+                  </property>
+                  <property name="text">
+                   <string>提示：请先在“BNF 文法分析”中构建 LR(1) 自动机</string>
+                  </property>
+                  <property name="wordWrap">
+                   <bool>true</bool>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </widget>
+              <widget class="QWidget" name="rightPanel_syntax" native="true">
+               <layout class="QVBoxLayout" name="verticalLayout_right_syntax">
+                <item>
+                 <widget class="QTabWidget" name="parseResultTabs">
+                  <property name="currentIndex">
+                   <number>0</number>
+                  </property>
+                  <widget class="QWidget" name="parseStepsTab">
+                   <attribute name="title">
+                    <string>语法分析过程</string>
+                   </attribute>
+                   <layout class="QVBoxLayout" name="verticalLayout_parseSteps">
+                    <item>
+                     <widget class="QTableWidget" name="parseStepsTable">
+                      <property name="alternatingRowColors">
+                       <bool>true</bool>
+                      </property>
+                     </widget>
+                    </item>
+                   </layout>
+                  </widget>
+                  <widget class="QWidget" name="syntaxTreeTab">
+                   <attribute name="title">
+                    <string>分析树</string>
+                   </attribute>
+                   <layout class="QVBoxLayout" name="verticalLayout_syntaxTree">
+                    <item>
+                     <widget class="QTreeWidget" name="syntaxTreeWidget">
+                      <property name="alternatingRowColors">
+                       <bool>true</bool>
+                      </property>
+                      <property name="animated">
+                       <bool>true</bool>
+                      </property>
+                      <property name="headerHidden">
+                       <bool>false</bool>
+                      </property>
+                      <column>
+                       <property name="text">
+                        <string>分析树</string>
+                       </property>
+                      </column>
+                     </widget>
+                    </item>
+                   </layout>
+                  </widget>
+                  <widget class="QWidget" name="astTreeTab">
+                   <attribute name="title">
+                    <string>语法树</string>
+                   </attribute>
+                   <layout class="QVBoxLayout" name="verticalLayout_astTree">
+                    <item>
+                     <widget class="QTreeWidget" name="astTreeWidget">
+                      <property name="alternatingRowColors">
+                       <bool>true</bool>
+                      </property>
+                      <property name="animated">
+                       <bool>true</bool>
+                      </property>
+                      <property name="headerHidden">
+                       <bool>false</bool>
+                      </property>
+                      <column>
+                       <property name="text">
+                        <string>语法树(AST)</string>
+                       </property>
+                      </column>
+                     </widget>
+                    </item>
+                   </layout>
+                  </widget>
+                 </widget>
+                </item>
+               </layout>
+              </widget>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1400</width>
+     <height>21</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

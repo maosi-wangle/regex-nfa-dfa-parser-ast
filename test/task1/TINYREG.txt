@@ -1,0 +1,15 @@
+letter = [a-zA-Z]
+digit = [0-9]
+_WHITESPACE0 = [ \t\n\r]+
+_COMMENT0 = \{[^\}]*\}
+_IF100 = (i|I)(f|F)
+_THEN101 = (t|T)(h|H)(e|E)(n|N)
+_ELSE102 = (e|E)(l|L)(s|S)(e|E)
+_END103 = (e|E)(n|N)(d|D)
+_REPEAT104 = (r|R)(e|E)(p|P)(e|E)(a|A)(t|T)
+_UNTIL105 = (u|U)(n|N)(t|T)(i|I)(l|L)
+_READ106 = (r|R)(e|E)(a|A)(d|D)
+_WRITE107 = (w|W)(r|R)(i|I)(t|T)(e|E)
+_ID200 = {letter}({letter}|{digit})*
+_NUM201 = {digit}+
+_SYMBOLS300S = <>|<=|>=|:=|<|>|=|\+|-|\*|/|%|\^|;|\(|\)

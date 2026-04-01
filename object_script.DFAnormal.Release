@@ -1,0 +1,12 @@
+release/main.o
+release/mainwindow.o
+release/nfa.o
+release/dfa.o
+release/lexergenerator.o
+release/grammar.o
+release/lr0.o
+release/slr1.o
+release/lr1.o
+release/parser.o
+release/syntaxtree.o
+release/moc_mainwindow.o

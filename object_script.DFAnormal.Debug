@@ -1,0 +1,12 @@
+debug/main.o
+debug/mainwindow.o
+debug/nfa.o
+debug/dfa.o
+debug/lexergenerator.o
+debug/grammar.o
+debug/lr0.o
+debug/slr1.o
+debug/lr1.o
+debug/parser.o
+debug/syntaxtree.o
+debug/moc_mainwindow.o

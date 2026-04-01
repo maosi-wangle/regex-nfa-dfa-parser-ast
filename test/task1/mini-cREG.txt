@@ -1,0 +1,18 @@
+digit = [0-9]
+letter = [a-zA-Z]
+WHITESPACE = [ \t\n\r]+
+_ELSE100 = else
+_IF101 = if
+_INT102 = int
+_FLOAT103 = float
+_REAL104 = real
+_RETURN105 = return
+_VOID106 = void
+_WHILE107 = while
+_FOR108 = for
+_ID200 = (_|{letter})(_|{letter}|{digit})*
+_NUM201 = {digit}+(\.{digit}+)?
+_SPECIAL300S = _|\+|-|\*|/|%|\^|\.|<|<=|>|>=|==|!=|=|;|,|\(|\)|\[|\]|\{|\}
+_INCREMENT400 = \+\+
+_DECREMENT401 = --
+_COMMENT500 = //[^\n]*
